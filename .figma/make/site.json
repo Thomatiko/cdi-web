@@ -1,0 +1,10 @@
+{
+  "description": "A modern, student-focused platform offering academic resources, tech news, internships, events, learning guides, and project showcases for computer club members.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
