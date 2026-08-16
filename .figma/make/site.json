@@ -1,5 +1,7 @@
 {
-  "description": "A modern, student-focused platform offering academic resources, tech news, internships, events, learning guides, and project showcases for computer club members.",
+  "title": "Club de Informática UCA",
+  "description": "Recursos, noticias, pasantías, eventos y guías de aprendizaje del Club de Informática UCA.",
+  "language": "es",
   "robots": {
     "index": false
   },
