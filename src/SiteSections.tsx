@@ -407,67 +407,35 @@ export function Noticias() {
 
 // ─── Pasantías ───────────────────────────────────────────────────────────────
 const pasantias = [
-  { id: 1, company: 'TechVision SA', role: 'Desarrollador Frontend Junior', stack: ['React', 'TypeScript', 'Tailwind'], modality: 'Remoto', status: 'Activa', hours: '20hs/sem', stipend: '$350/mes', deadline: '15 Ago 2026' },
-  { id: 2, company: 'DataCore Labs', role: 'Analista de Datos Jr.', stack: ['Python', 'SQL', 'Power BI'], modality: 'Presencial', status: 'Activa', hours: '25hs/sem', stipend: '$420/mes', deadline: '10 Ago 2026' },
-  { id: 3, company: 'CloudSystems Arg', role: 'DevOps / Cloud Jr.', stack: ['AWS', 'Docker', 'Terraform'], modality: 'Híbrido', status: 'Activa', hours: '20hs/sem', stipend: '$380/mes', deadline: '20 Ago 2026' },
-  { id: 4, company: 'Nexus Software', role: 'Desarrollador Backend', stack: ['Node.js', 'PostgreSQL', 'REST'], modality: 'Remoto', status: 'Activa', hours: '30hs/sem', stipend: '$500/mes', deadline: '5 Ago 2026' },
-  { id: 5, company: 'SecureNet', role: 'Analista de Ciberseguridad Jr.', stack: ['Kali Linux', 'Wireshark', 'Python'], modality: 'Presencial', status: 'Próxima', hours: '20hs/sem', stipend: '$400/mes', deadline: '1 Sep 2026' },
-  { id: 6, company: 'AppMobile Studio', role: 'Desarrollador Mobile', stack: ['Flutter', 'Dart', 'Firebase'], modality: 'Remoto', status: 'Activa', hours: '25hs/sem', stipend: '$460/mes', deadline: '12 Ago 2026' },
+  { id: 1, company: 'TechVision SA', role: 'Desarrollador Frontend Junior', stack: ['React', 'TypeScript', 'Tailwind'] },
+  { id: 2, company: 'DataCore Labs', role: 'Analista de Datos Jr.', stack: ['Python', 'SQL', 'Power BI'] },
+  { id: 3, company: 'CloudSystems Arg', role: 'DevOps / Cloud Jr.', stack: ['AWS', 'Docker', 'Terraform'] },
+  { id: 4, company: 'Nexus Software', role: 'Desarrollador Backend', stack: ['Node.js', 'PostgreSQL', 'REST'] },
+  { id: 5, company: 'SecureNet', role: 'Analista de Ciberseguridad Jr.', stack: ['Kali Linux', 'Wireshark', 'Python'] },
+  { id: 6, company: 'AppMobile Studio', role: 'Desarrollador Mobile', stack: ['Flutter', 'Dart', 'Firebase'] },
 ]
 
-const modalityColor: Record<string, string> = { 'Remoto': 'badge-green', 'Presencial': 'badge-blue', 'Híbrido': 'badge-violet' }
-
 export function Pasantias() {
-  const [modFilter, setModFilter] = useState('Todas')
-  const mods = ['Todas', 'Remoto', 'Presencial', 'Híbrido']
-  const filtered = pasantias.filter(p => modFilter === 'Todas' || p.modality === modFilter)
-
   return (
     <section id="pasantias" style={{ padding: '6rem 1.5rem', background: '#0b0f1a' }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
         <div className="section-label">Oportunidades Laborales</div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '2.5rem' }}>
+        <div style={{ marginBottom: '2.5rem' }}>
           <div>
             <h2 style={{ fontFamily: 'Orbitron, sans-serif', fontWeight: 700, fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', margin: 0 }}>
               Bolsa de <span className="gradient-text">Pasantías</span>
             </h2>
             <p style={{ color: 'rgba(255,255,255,0.5)', marginTop: '0.5rem', fontFamily: 'Poppins, sans-serif', fontSize: '0.9rem' }}>Oportunidades exclusivas para miembros del CDI</p>
           </div>
-          <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-            {mods.map(m => (
-              <button key={m} onClick={() => setModFilter(m)} style={{
-                fontFamily: 'Rajdhani, sans-serif', fontWeight: 600, fontSize: '0.82rem',
-                letterSpacing: '0.05em', textTransform: 'uppercase', padding: '0.4rem 1rem',
-                borderRadius: 8, border: '1.5px solid', cursor: 'pointer', transition: 'all 0.2s',
-                borderColor: modFilter === m ? '#6e40f2' : 'rgba(110,64,242,0.2)',
-                background: modFilter === m ? 'rgba(110,64,242,0.15)' : 'transparent',
-                color: modFilter === m ? '#a070ff' : 'rgba(255,255,255,0.5)',
-              }}>{m}</button>
-            ))}
-          </div>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: '1.25rem' }}>
-          {filtered.map(p => (
+          {pasantias.map(p => (
             <div key={p.id} className="card-cdi" style={{ padding: '1.5rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
-                <div>
-                  <span className={`badge ${p.status === 'Activa' ? 'badge-green' : 'badge-orange'}`}>{p.status === 'Activa' ? '● Pasantía Activa' : '◌ Próxima'}</span>
-                </div>
-                <span className={`badge ${modalityColor[p.modality]}`}>{p.modality}</span>
-              </div>
               <h3 style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 700, fontSize: '1.15rem', margin: '0 0 0.2rem', color: '#fff' }}>{p.role}</h3>
               <p style={{ fontFamily: 'Poppins, sans-serif', fontSize: '0.82rem', color: '#0d6efd', margin: '0 0 1rem', fontWeight: 600 }}>{p.company}</p>
               <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1.25rem' }}>
                 {p.stack.map(s => <span key={s} style={{ fontFamily: 'Rajdhani, sans-serif', fontSize: '0.72rem', padding: '0.15rem 0.55rem', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 6, color: 'rgba(255,255,255,0.6)', letterSpacing: '0.05em' }}>{s}</span>)}
-              </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', marginBottom: '1.25rem' }}>
-                {[['Dedicación', p.hours], ['Estipendio', p.stipend], ['Cierre', p.deadline]].map(([l, v]) => (
-                  <div key={l} style={{ background: 'rgba(255,255,255,0.03)', borderRadius: 8, padding: '0.5rem 0.75rem' }}>
-                    <div style={{ fontFamily: 'Rajdhani, sans-serif', fontSize: '0.65rem', color: 'rgba(255,255,255,0.35)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{l}</div>
-                    <div style={{ fontFamily: 'Poppins, sans-serif', fontSize: '0.83rem', color: '#fff', fontWeight: 500 }}>{v}</div>
-                  </div>
-                ))}
               </div>
               <div style={{ display: 'flex', gap: '0.75rem' }}>
                 <button className="btn-primary" style={{ flex: 1, justifyContent: 'center', fontSize: '0.8rem', padding: '0.5rem' }}>Postular</button>
@@ -563,59 +531,161 @@ export function Eventos() {
 // ─── Guías de Aprendizaje ────────────────────────────────────────────────────
 const guias = [
   {
-    icon: '⚡',
-    title: 'Desarrollo Web',
-    description: 'Desde HTML/CSS hasta React, Node.js y deployment en producción.',
+    icon: '🐙',
+    title: 'Curso de GitHub',
+    description: 'Aprendé a gestionar cambios, colaborar con equipos y mantener el historial de tus proyectos de software.',
     color: '#0d6efd',
-    steps: ['HTML + CSS', 'JavaScript ES6+', 'React & TypeScript', 'Backend Node.js', 'Bases de datos', 'DevOps básico'],
-    resources: 12,
-    level: 'Principiante → Avanzado',
-  },
-  {
-    icon: '🧠',
-    title: 'Inteligencia Artificial',
-    description: 'Machine Learning, Deep Learning y uso práctico de LLMs.',
-    color: '#6e40f2',
-    steps: ['Python científico', 'Estadística', 'Scikit-learn', 'Deep Learning', 'LLMs & APIs', 'Proyectos reales'],
-    resources: 9,
-    level: 'Intermedio → Avanzado',
-  },
-  {
-    icon: '🔒',
-    title: 'Ciberseguridad',
-    description: 'Ethical hacking, análisis forense y seguridad en aplicaciones.',
-    color: '#088ce9',
-    steps: ['Redes TCP/IP', 'Linux avanzado', 'OWASP Top 10', 'Pentesting', 'CTF challenges', 'Bug bounty'],
-    resources: 8,
-    level: 'Principiante → Avanzado',
-  },
-  {
-    icon: '🎨',
-    title: 'Diseño UX/UI',
-    description: 'Investigación, prototipado y diseño de interfaces centradas en el usuario.',
-    color: '#6e40f2',
-    steps: ['Principios UX', 'Figma basics', 'Design systems', 'Prototipado', 'User testing', 'Portafolio'],
-    resources: 7,
+    steps: ['Control de versiones', 'Repositorios', 'Commits y ramas', 'Colaboración en equipo', 'Historial de proyectos'],
+    resources: 1,
     level: 'Principiante → Intermedio',
+    url: 'https://edutin.com/curso-de-github',
   },
   {
-    icon: '☁️',
-    title: 'Cloud & DevOps',
-    description: 'AWS, contenedores, CI/CD y arquitecturas escalables.',
-    color: '#0d6efd',
-    steps: ['Linux sysadmin', 'Docker', 'Kubernetes', 'AWS core', 'CI/CD pipelines', 'IaC con Terraform'],
-    resources: 10,
-    level: 'Intermedio → Avanzado',
-  },
-  {
-    icon: '📱',
-    title: 'Mobile Development',
-    description: 'Apps nativas y multiplataforma para iOS y Android.',
+    icon: '🌐',
+    title: 'Curso de introducción a la web',
+    description: 'Conocé los fundamentos de Internet, redes, ciberseguridad y programación web con HTML, CSS, Python y JavaScript.',
     color: '#088ce9',
-    steps: ['Fundamentos mobile', 'Flutter básico', 'Dart avanzado', 'State management', 'APIs REST', 'App Store deploy'],
-    resources: 6,
-    level: 'Principiante → Avanzado',
+    steps: ['Internet y protocolos', 'Direccionamiento IP y DNS', 'Ciberseguridad básica', 'HTML y CSS', 'Python y JavaScript', 'SQL y MVC'],
+    resources: 1,
+    level: 'Principiante',
+    url: 'https://edutin.com/curso-de-introduccion-a-la-web-4222',
   },
+{
+  icon: '🗄️',
+  title: 'Curso de Oracle',
+  description: 'Aprendé a gestionar bases de datos Oracle, crear y consultar información, trabajar con múltiples tablas y optimizar el rendimiento de sistemas empresariales.',
+  color: '#2563eb',
+  steps: [
+    'Fundamentos y arquitectura de Oracle',
+    'Creación y gestión de tablas',
+    'Consultas y manipulación de datos',
+    'Joins y subconsultas',
+    'Funciones avanzadas',
+    'Administración y optimización'
+  ],
+  resources: 1,
+  level: 'Principiante → Intermedio',
+  url: 'https://edutin.com/curso-de-oracle',
+},
+{
+  icon: '📱',
+  title: 'Curso de React Native',
+  description: 'Aprendé a desarrollar aplicaciones móviles multiplataforma con React Native, creando componentes, gestionando entradas de usuario y construyendo navegaciones modernas.',
+  color: '#3b82f6',
+  steps: [
+    'Fundamentos de React Native',
+    'Componentes y listas',
+    'Entrada y gestión de usuarios',
+    'Componentes avanzados y depuración',
+    'React Navigation',
+    'Desarrollo de apps multiplataforma'
+  ],
+  resources: 1,
+  level: 'Principiante → Intermedio',
+  url: 'https://edutin.com/curso-de-react-native',
+},
+{
+  icon: '🤖',
+  title: 'Curso de IA para tecnología',
+  description: 'Aprendé a utilizar inteligencia artificial para automatizar tareas, analizar código, diagnosticar errores, documentar procesos y mejorar flujos de trabajo técnicos.',
+  color: '#6366f1',
+  steps: [
+    'Fundamentos de IA generativa',
+    'Flujos de prompts',
+    'Prompts para código y datos',
+    'Automatización de tareas',
+    'Documentación y revisión',
+    'Análisis y diagnóstico técnico'
+  ],
+  resources: 1,
+  level: 'Principiante → Intermedio',
+  url: 'https://edutin.com/curso-de-ia-para-tecnologia',
+},
+{
+  icon: '📊',
+  title: 'Curso de ciencia de datos con Python',
+  description: 'Aprendé a analizar, visualizar e interpretar datos con Python, aplicando modelos estadísticos y técnicas de aprendizaje automático para obtener información útil y tomar mejores decisiones.',
+  color: '#0ea5e9',
+  steps: [
+    'Fundamentos de ciencia de datos',
+    'Análisis y visualización de datos',
+    'Modelos y técnicas estadísticas',
+    'Validación y evaluación de modelos',
+    'Clasificación y regresión',
+    'Inferencia y optimización de modelos'
+  ],
+  resources: 1,
+  level: 'Intermedio',
+  url: 'https://edutin.com/curso-de-ciencia-de-datos',
+},
+{
+  icon: '🎮',
+  title: 'Curso de videojuegos',
+  description: 'Aprendé a desarrollar videojuegos con Lua y LÖVE2D mediante proyectos prácticos como Pong, Flappy Bird y Breakout.',
+  color: '#2563eb',
+  steps: [
+    'Fundamentos de Lua y LÖVE2D',
+    'Desarrollo de Pong',
+    'Desarrollo de Flappy Bird',
+    'Desarrollo de Breakout',
+    'Programación y mecánicas de juego',
+    'Proyecto práctico de videojuegos'
+  ],
+  resources: 1,
+  level: 'Principiante → Intermedio',
+  url: 'https://edutin.com/curso-de-videojuegos',
+},
+{
+  icon: '💼',
+  title: 'Curso de lenguajes de programación para empresarios',
+  description: 'Aprendé los fundamentos de la programación y conocé cómo aplicar lenguajes como Scratch, C y Python para comprender y resolver problemas del ámbito empresarial.',
+  color: '#1d4ed8',
+  steps: [
+    'Fundamentos de programación',
+    'Variables y operadores',
+    'Estructuras de control',
+    'Funciones y resolución de problemas',
+    'Introducción a Scratch, C y Python',
+    'Aplicaciones en el ámbito empresarial'
+  ],
+  resources: 1,
+  level: 'Principiante',
+  url: 'https://edutin.com/curso-de-lenguajes-de-programacion-para-empresarios',
+},
+{
+  icon: '🐘',
+  title: 'Curso de PHP',
+  description: 'Aprendé a programar con PHP utilizando variables, estructuras de control, manejo de formularios, estructuras de datos y programación orientada a objetos.',
+  color: '#0284c7',
+  steps: [
+    'Fundamentos y sintaxis de PHP',
+    'Variables y operadores',
+    'Condicionales y ciclos',
+    'Estructuras de datos',
+    'Formularios y bases de datos',
+    'Programación orientada a objetos'
+  ],
+  resources: 1,
+  level: 'Principiante → Intermedio',
+  url: 'https://edutin.com/curso-de-php',
+},
+{
+  icon: '🧠',
+  title: 'Curso de IA para desarrollo de software',
+  description: 'Aprendé a integrar inteligencia artificial en el desarrollo de software para automatizar tareas, analizar requerimientos, mejorar código y generar pruebas de forma eficiente.',
+  color: '#4f46e5',
+  steps: [
+    'IA aplicada al desarrollo de software',
+    'Prompts para requerimientos y documentación',
+    'Análisis y revisión de código',
+    'Refactorización y optimización',
+    'Generación de pruebas automatizadas',
+    'Automatización del ciclo de desarrollo'
+  ],
+  resources: 1,
+  level: 'Intermedio',
+  url: 'https://edutin.com/curso-de-ia-para-desarrollo-de-software',
+},
 ]
 
 export function Guias() {
@@ -627,7 +697,7 @@ export function Guias() {
         <h2 style={{ fontFamily: 'Orbitron, sans-serif', fontWeight: 700, fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', marginBottom: '0.5rem' }}>
           Guías de <span className="gradient-text">Aprendizaje</span>
         </h2>
-        <p style={{ color: 'rgba(255,255,255,0.5)', marginBottom: '2.5rem', fontFamily: 'Poppins, sans-serif', fontSize: '0.9rem' }}>Roadmaps curados por la comunidad CDI para dominar la tecnología</p>
+        <p style={{ color: 'rgba(255,255,255,0.5)', marginBottom: '2.5rem', fontFamily: 'Poppins, sans-serif', fontSize: '0.9rem' }}>Recorridos de aprendizaje diseñados por la comunidad CDI para aprender, practicar y avanzar en tecnología paso a paso.</p>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.25rem' }}>
           {guias.map((g, i) => (
@@ -636,7 +706,7 @@ export function Guias() {
                 <div style={{ width: 48, height: 48, borderRadius: 12, background: `${g.color}18`, border: `1px solid ${g.color}33`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem' }}>{g.icon}</div>
                 <div>
                   <h3 style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 700, fontSize: '1.1rem', margin: 0, color: '#fff' }}>{g.title}</h3>
-                  <span className="badge badge-blue" style={{ marginTop: '0.2rem' }}>{g.resources} recursos</span>
+                  <span className="badge badge-blue" style={{ marginTop: '0.2rem' }}>{g.resources} curso</span>
                 </div>
               </div>
               <p style={{ fontFamily: 'Poppins, sans-serif', fontSize: '0.83rem', color: 'rgba(255,255,255,0.55)', lineHeight: 1.65, margin: '0 0 1rem' }}>{g.description}</p>
@@ -655,7 +725,7 @@ export function Guias() {
                       </div>
                     ))}
                   </div>
-                  <button className="btn-primary" style={{ width: '100%', justifyContent: 'center', marginTop: '1.25rem', fontSize: '0.82rem' }}>Ver recursos →</button>
+                  <a href={g.url} target="_blank" rel="noreferrer" className="btn-primary" onClick={event => event.stopPropagation()} style={{ width: '100%', justifyContent: 'center', marginTop: '1.25rem', fontSize: '0.82rem' }}>Ir al curso →</a>
                 </div>
               )}
 

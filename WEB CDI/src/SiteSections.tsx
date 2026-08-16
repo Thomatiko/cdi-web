@@ -407,67 +407,33 @@ export function Noticias() {
 
 // ─── Pasantías ───────────────────────────────────────────────────────────────
 const pasantias = [
-  { id: 1, company: 'TechVision SA', role: 'Desarrollador Frontend Junior', stack: ['React', 'TypeScript', 'Tailwind'], modality: 'Remoto', status: 'Activa', hours: '20hs/sem', stipend: '$350/mes', deadline: '15 Ago 2026' },
-  { id: 2, company: 'DataCore Labs', role: 'Analista de Datos Jr.', stack: ['Python', 'SQL', 'Power BI'], modality: 'Presencial', status: 'Activa', hours: '25hs/sem', stipend: '$420/mes', deadline: '10 Ago 2026' },
-  { id: 3, company: 'CloudSystems Arg', role: 'DevOps / Cloud Jr.', stack: ['AWS', 'Docker', 'Terraform'], modality: 'Híbrido', status: 'Activa', hours: '20hs/sem', stipend: '$380/mes', deadline: '20 Ago 2026' },
-  { id: 4, company: 'Nexus Software', role: 'Desarrollador Backend', stack: ['Node.js', 'PostgreSQL', 'REST'], modality: 'Remoto', status: 'Activa', hours: '30hs/sem', stipend: '$500/mes', deadline: '5 Ago 2026' },
-  { id: 5, company: 'SecureNet', role: 'Analista de Ciberseguridad Jr.', stack: ['Kali Linux', 'Wireshark', 'Python'], modality: 'Presencial', status: 'Próxima', hours: '20hs/sem', stipend: '$400/mes', deadline: '1 Sep 2026' },
-  { id: 6, company: 'AppMobile Studio', role: 'Desarrollador Mobile', stack: ['Flutter', 'Dart', 'Firebase'], modality: 'Remoto', status: 'Activa', hours: '25hs/sem', stipend: '$460/mes', deadline: '12 Ago 2026' },
+  { id: 1, company: 'TechVision SA', role: 'Desarrollador Frontend Junior', stack: ['React', 'TypeScript', 'Tailwind'] },
+  { id: 2, company: 'DataCore Labs', role: 'Analista de Datos Jr.', stack: ['Python', 'SQL', 'Power BI'] },
+  { id: 3, company: 'CloudSystems Arg', role: 'DevOps / Cloud Jr.', stack: ['AWS', 'Docker', 'Terraform'] },
+  { id: 4, company: 'Nexus Software', role: 'Desarrollador Backend', stack: ['Node.js', 'PostgreSQL', 'REST'] },
+  { id: 5, company: 'SecureNet', role: 'Analista de Ciberseguridad Jr.', stack: ['Kali Linux', 'Wireshark', 'Python'] },
+  { id: 6, company: 'AppMobile Studio', role: 'Desarrollador Mobile', stack: ['Flutter', 'Dart', 'Firebase'] },
 ]
 
-const modalityColor: Record<string, string> = { 'Remoto': 'badge-green', 'Presencial': 'badge-blue', 'Híbrido': 'badge-violet' }
-
 export function Pasantias() {
-  const [modFilter, setModFilter] = useState('Todas')
-  const mods = ['Todas', 'Remoto', 'Presencial', 'Híbrido']
-  const filtered = pasantias.filter(p => modFilter === 'Todas' || p.modality === modFilter)
-
   return (
     <section id="pasantias" style={{ padding: '6rem 1.5rem', background: '#0b0f1a' }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
         <div className="section-label">Oportunidades Laborales</div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '2.5rem' }}>
-          <div>
-            <h2 style={{ fontFamily: 'Orbitron, sans-serif', fontWeight: 700, fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', margin: 0 }}>
-              Bolsa de <span className="gradient-text">Pasantías</span>
-            </h2>
-            <p style={{ color: 'rgba(255,255,255,0.5)', marginTop: '0.5rem', fontFamily: 'Poppins, sans-serif', fontSize: '0.9rem' }}>Oportunidades exclusivas para miembros del CDI</p>
-          </div>
-          <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-            {mods.map(m => (
-              <button key={m} onClick={() => setModFilter(m)} style={{
-                fontFamily: 'Rajdhani, sans-serif', fontWeight: 600, fontSize: '0.82rem',
-                letterSpacing: '0.05em', textTransform: 'uppercase', padding: '0.4rem 1rem',
-                borderRadius: 8, border: '1.5px solid', cursor: 'pointer', transition: 'all 0.2s',
-                borderColor: modFilter === m ? '#6e40f2' : 'rgba(110,64,242,0.2)',
-                background: modFilter === m ? 'rgba(110,64,242,0.15)' : 'transparent',
-                color: modFilter === m ? '#a070ff' : 'rgba(255,255,255,0.5)',
-              }}>{m}</button>
-            ))}
-          </div>
+        <div style={{ marginBottom: '2.5rem' }}>
+          <h2 style={{ fontFamily: 'Orbitron, sans-serif', fontWeight: 700, fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', margin: 0 }}>
+            Bolsa de <span className="gradient-text">Pasantías</span>
+          </h2>
+          <p style={{ color: 'rgba(255,255,255,0.5)', marginTop: '0.5rem', fontFamily: 'Poppins, sans-serif', fontSize: '0.9rem' }}>Oportunidades exclusivas para miembros del CDI</p>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: '1.25rem' }}>
-          {filtered.map(p => (
+          {pasantias.map(p => (
             <div key={p.id} className="card-cdi" style={{ padding: '1.5rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
-                <div>
-                  <span className={`badge ${p.status === 'Activa' ? 'badge-green' : 'badge-orange'}`}>{p.status === 'Activa' ? '● Pasantía Activa' : '◌ Próxima'}</span>
-                </div>
-                <span className={`badge ${modalityColor[p.modality]}`}>{p.modality}</span>
-              </div>
               <h3 style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 700, fontSize: '1.15rem', margin: '0 0 0.2rem', color: '#fff' }}>{p.role}</h3>
               <p style={{ fontFamily: 'Poppins, sans-serif', fontSize: '0.82rem', color: '#0d6efd', margin: '0 0 1rem', fontWeight: 600 }}>{p.company}</p>
               <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1.25rem' }}>
                 {p.stack.map(s => <span key={s} style={{ fontFamily: 'Rajdhani, sans-serif', fontSize: '0.72rem', padding: '0.15rem 0.55rem', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 6, color: 'rgba(255,255,255,0.6)', letterSpacing: '0.05em' }}>{s}</span>)}
-              </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', marginBottom: '1.25rem' }}>
-                {[['Dedicación', p.hours], ['Estipendio', p.stipend], ['Cierre', p.deadline]].map(([l, v]) => (
-                  <div key={l} style={{ background: 'rgba(255,255,255,0.03)', borderRadius: 8, padding: '0.5rem 0.75rem' }}>
-                    <div style={{ fontFamily: 'Rajdhani, sans-serif', fontSize: '0.65rem', color: 'rgba(255,255,255,0.35)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{l}</div>
-                    <div style={{ fontFamily: 'Poppins, sans-serif', fontSize: '0.83rem', color: '#fff', fontWeight: 500 }}>{v}</div>
-                  </div>
-                ))}
               </div>
               <div style={{ display: 'flex', gap: '0.75rem' }}>
                 <button className="btn-primary" style={{ flex: 1, justifyContent: 'center', fontSize: '0.8rem', padding: '0.5rem' }}>Postular</button>
@@ -627,7 +593,7 @@ export function Guias() {
         <h2 style={{ fontFamily: 'Orbitron, sans-serif', fontWeight: 700, fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', marginBottom: '0.5rem' }}>
           Guías de <span className="gradient-text">Aprendizaje</span>
         </h2>
-        <p style={{ color: 'rgba(255,255,255,0.5)', marginBottom: '2.5rem', fontFamily: 'Poppins, sans-serif', fontSize: '0.9rem' }}>Roadmaps curados por la comunidad CDI para dominar la tecnología</p>
+        <p style={{ color: 'rgba(255,255,255,0.5)', marginBottom: '2.5rem', fontFamily: 'Poppins, sans-serif', fontSize: '0.9rem' }}>Recorridos de aprendizaje diseñados por la comunidad CDI para aprender, practicar y avanzar en tecnología paso a paso.</p>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.25rem' }}>
           {guias.map((g, i) => (
