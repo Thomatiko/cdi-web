@@ -450,10 +450,12 @@ export function Pasantias() {
 }
 
 // ─── Eventos & Galería ───────────────────────────────────────────────────────
+// `endDate` es la fecha/hora en que el evento se considera terminado (formato ISO: 'YYYY-MM-DDTHH:mm').
+// Para eventos de un solo día, usá la hora de finalización. Para eventos de varios días, usá el último día.
 const eventos = [
-  { id: 1, type: 'Expo', title: 'Expo Tech CDI 2026', date: '18 Ago 2026', time: '', location: 'UCA Campus Central', color: '#0d6efd', status: 'proximo' as const },
-  { id: 2, type: 'Viaje', title: 'Viaje a JAIIO 2026', date: '9–14 Ago 2026', time: '', location: 'Argentina', color: '#6e40f2', status: 'pasado' as const },
-  { id: 3, type: 'Apertura', title: 'Apertura del CDI', date: '5 Jun 2026', time: '13:00', location: 'UCA Campus Central', color: '#088ce9', status: 'pasado' as const },
+  { id: 1, type: 'Expo', title: 'Expo Tech CDI-DIRAC 2026', date: '18 Ago 2026', time: '10:00', location: 'UCA Santa Librada-Plaza Techada', color: '#0d6efd', endDate: '2026-08-18T12:00' },
+  { id: 2, type: 'Viaje', title: 'Viaje a JAIIO 2026', date: '9–14 Ago 2026', time: '', location: 'Argentina', color: '#6e40f2', endDate: '2026-08-14T23:59' },
+  { id: 3, type: 'Apertura', title: 'Apertura del CDI', date: '5 Jun 2026', time: '13:00', location: 'UCA Santa Librada-Sala Manfred', color: '#088ce9', endDate: '2026-06-05T13:00' },
 ]
 
 const gallery = [
@@ -466,7 +468,7 @@ const gallery = [
 ]
 
 function EventoCard({ e }: { e: typeof eventos[number] & { spots?: number; registered?: number } }) {
-  const isPast = e.status === 'pasado'
+  const isPast = new Date(e.endDate) < new Date()
   return (
     <div className="card-cdi" style={{ padding: '1.25rem', display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: '1rem', alignItems: 'center', opacity: isPast ? 0.7 : 1 }}>
       {/* Date block */}
@@ -503,8 +505,9 @@ function EventoCard({ e }: { e: typeof eventos[number] & { spots?: number; regis
 }
 
 export function Eventos() {
-  const proximos = eventos.filter(e => e.status === 'proximo')
-  const pasados = eventos.filter(e => e.status === 'pasado')
+  const now = new Date()
+  const proximos = eventos.filter(e => new Date(e.endDate) >= now).sort((a, b) => new Date(a.endDate).getTime() - new Date(b.endDate).getTime())
+  const pasados = eventos.filter(e => new Date(e.endDate) < now).sort((a, b) => new Date(b.endDate).getTime() - new Date(a.endDate).getTime())
 
   return (
     <section id="eventos" style={{ padding: '6rem 1.5rem', background: '#0a1220' }}>
@@ -978,8 +981,8 @@ export function JoinCTA() {
           Sumate a la comunidad tecnológica de la Universidad Católica y accedé a todos los recursos, eventos, pasantías y beneficios exclusivos para estudiantes de informática.
         </p>
         <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-          <a href="mailto:cdi@uca.edu.ar" className="btn-primary" style={{ fontSize: '0.95rem' }}>Unirse al Club CDI</a>
-          <a href="https://instagram.com" className="btn-outline" style={{ fontSize: '0.95rem' }}>Seguirnos en Instagram</a>
+          <a href="mailto:clubdeinformatica.cdi@gmail.com" className="btn-primary" style={{ fontSize: '0.95rem' }}>Unirse al Club CDI</a>
+          <a href="https://www.instagram.com/clubdeinformatica_uc?igsh=MWdwN3d1bXdyMG1ueQ==" target="_blank" rel="noopener noreferrer" className="btn-outline" style={{ fontSize: '0.95rem' }}>Seguirnos en Instagram</a>
         </div>
       </div>
     </section>
@@ -1005,7 +1008,6 @@ export function Footer() {
       { label: 'Quiénes somos', upcoming: true },
       { label: 'Unirse al CDI', href: '/#contacto' },
       { label: 'Reglamento', upcoming: true },
-      { label: 'Contacto', href: '/#contacto' },
     ],
   }
   return (
@@ -1027,12 +1029,10 @@ export function Footer() {
             {/* Socials */}
             <div style={{ display: 'flex', gap: '0.75rem' }}>
               {[
-                { label: 'Instagram', icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg> },
-                { label: 'GitHub', icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg> },
-                { label: 'LinkedIn', icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg> },
-                { label: 'Discord', icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.082.114 18.1.128 18.11a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg> },
+                { label: 'Instagram', href: 'https://www.instagram.com/clubdeinformatica_uc?igsh=MWdwN3d1bXdyMG1ueQ==', icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg> },
+                { label: 'Gmail', href: 'mailto:clubdeinformatica.cdi@gmail.com', icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> },
               ].map(s => (
-                <a key={s.label} href="#" aria-label={s.label} style={{ width: 36, height: 36, borderRadius: 8, border: '1px solid rgba(13,110,253,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(255,255,255,0.5)', transition: 'all 0.2s', textDecoration: 'none' }}
+                <a key={s.label} href={s.href} target={s.label === 'Gmail' ? undefined : '_blank'} rel={s.label === 'Gmail' ? undefined : 'noopener noreferrer'} aria-label={s.label} style={{ width: 36, height: 36, borderRadius: 8, border: '1px solid rgba(13,110,253,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(255,255,255,0.5)', transition: 'all 0.2s', textDecoration: 'none' }}
                   onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = '#0d6efd'; (e.currentTarget as HTMLElement).style.color = '#0d6efd'; (e.currentTarget as HTMLElement).style.background = 'rgba(13,110,253,0.1)' }}
                   onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'rgba(13,110,253,0.2)'; (e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.5)'; (e.currentTarget as HTMLElement).style.background = 'transparent' }}
                 >{s.icon}</a>
