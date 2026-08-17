@@ -451,10 +451,9 @@ export function Pasantias() {
 
 // ─── Eventos & Galería ───────────────────────────────────────────────────────
 const eventos = [
-  { id: 1, type: 'Hackathon', title: 'CDI Hackathon Nacional 2026', date: '15 Ago 2026', time: '09:00', location: 'UCA Campus Central', spots: 80, registered: 67, color: '#0d6efd' },
-  { id: 2, type: 'Workshop', title: 'Taller de Machine Learning con Python', date: '22 Ago 2026', time: '18:30', location: 'Aula Virtual Zoom', spots: 50, registered: 38, color: '#6e40f2' },
-  { id: 3, type: 'Charla', title: 'Experiencias en Silicon Valley: Alumni UCA', date: '29 Ago 2026', time: '19:00', location: 'Auditorio UCA', spots: 120, registered: 95, color: '#088ce9' },
-  { id: 4, type: 'Networking', title: 'Tech Coffee: Conectá con la industria', date: '5 Sep 2026', time: '17:00', location: 'Café Central UCA', spots: 30, registered: 14, color: '#6e40f2' },
+  { id: 1, type: 'Expo', title: 'Expo Tech CDI 2026', date: '18 Ago 2026', time: '', location: 'UCA Campus Central', color: '#0d6efd', status: 'proximo' as const },
+  { id: 2, type: 'Viaje', title: 'Viaje a JAIIO 2026', date: '9–14 Ago 2026', time: '', location: 'Argentina', color: '#6e40f2', status: 'pasado' as const },
+  { id: 3, type: 'Apertura', title: 'Apertura del CDI', date: '5 Jun 2026', time: '13:00', location: 'UCA Campus Central', color: '#088ce9', status: 'pasado' as const },
 ]
 
 const gallery = [
@@ -466,7 +465,47 @@ const gallery = [
   'https://images.unsplash.com/photo-1568333261345-0918efdce2d9?w=500&h=350&fit=crop&auto=format',
 ]
 
+function EventoCard({ e }: { e: typeof eventos[number] & { spots?: number; registered?: number } }) {
+  const isPast = e.status === 'pasado'
+  return (
+    <div className="card-cdi" style={{ padding: '1.25rem', display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: '1rem', alignItems: 'center', opacity: isPast ? 0.7 : 1 }}>
+      {/* Date block */}
+      <div style={{ textAlign: 'center', padding: '0.5rem 0.75rem', background: isPast ? 'rgba(255,255,255,0.04)' : 'rgba(13,110,253,0.08)', borderRadius: 10, border: `1px solid ${isPast ? 'rgba(255,255,255,0.1)' : e.color + '33'}`, minWidth: 64 }}>
+        <div style={{ fontFamily: 'Orbitron, sans-serif', fontWeight: 700, fontSize: '1.1rem', color: isPast ? 'rgba(255,255,255,0.5)' : e.color, lineHeight: 1 }}>{e.date.split(' ')[0]}</div>
+        <div style={{ fontFamily: 'Rajdhani, sans-serif', fontSize: '0.68rem', color: 'rgba(255,255,255,0.45)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{e.date.split(' ')[1]}</div>
+      </div>
+      <div>
+        {isPast ? (
+          <span style={{ display: 'inline-block', marginBottom: '0.4rem', fontFamily: 'Rajdhani, sans-serif', fontWeight: 600, fontSize: '0.7rem', letterSpacing: '0.05em', textTransform: 'uppercase', padding: '0.15rem 0.6rem', borderRadius: 6, background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.45)', border: '1px solid rgba(255,255,255,0.1)' }}>{e.type}</span>
+        ) : (
+          <span className="badge badge-blue" style={{ marginBottom: '0.4rem' }}>{e.type}</span>
+        )}
+        <h4 style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 700, fontSize: '1rem', margin: '0 0 0.2rem', color: '#fff' }}>{e.title}</h4>
+        <div style={{ fontFamily: 'Poppins, sans-serif', fontSize: '0.75rem', color: 'rgba(255,255,255,0.4)' }}>
+          {e.time ? `${e.time} · ` : ''}{e.location}
+        </div>
+        {!isPast && e.spots != null && e.registered != null && (
+          <>
+            <div style={{ marginTop: '0.5rem', height: 4, borderRadius: 2, background: 'rgba(255,255,255,0.06)', overflow: 'hidden' }}>
+              <div style={{ height: '100%', width: `${(e.registered / e.spots) * 100}%`, background: `linear-gradient(90deg, ${e.color}, #6e40f2)`, borderRadius: 2 }} />
+            </div>
+            <div style={{ fontFamily: 'Rajdhani, sans-serif', fontSize: '0.7rem', color: 'rgba(255,255,255,0.35)', marginTop: '0.2rem' }}>{e.registered}/{e.spots} inscriptos</div>
+          </>
+        )}
+      </div>
+      {!isPast ? (
+        <button className="btn-primary" style={{ fontSize: '0.75rem', padding: '0.45rem 0.85rem', whiteSpace: 'nowrap' }}>Inscribirse</button>
+      ) : (
+        <span style={{ fontFamily: 'Rajdhani, sans-serif', fontSize: '0.7rem', color: 'rgba(255,255,255,0.35)', textTransform: 'uppercase', letterSpacing: '0.08em', whiteSpace: 'nowrap' }}>Finalizado</span>
+      )}
+    </div>
+  )
+}
+
 export function Eventos() {
+  const proximos = eventos.filter(e => e.status === 'proximo')
+  const pasados = eventos.filter(e => e.status === 'pasado')
+
   return (
     <section id="eventos" style={{ padding: '6rem 1.5rem', background: '#0a1220' }}>
       <div style={{ maxWidth: 1280, margin: '0 auto' }}>
@@ -477,30 +516,25 @@ export function Eventos() {
         <p style={{ color: 'rgba(255,255,255,0.5)', marginBottom: '2.5rem', fontFamily: 'Poppins, sans-serif', fontSize: '0.9rem' }}>Próximas actividades y recuerdos de la comunidad</p>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem' }}>
-          {/* Upcoming events */}
+          {/* Events column */}
           <div>
-            <h3 style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 700, fontSize: '1.05rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.5)', marginBottom: '1.25rem' }}>Próximos Eventos</h3>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              {eventos.map(e => (
-                <div key={e.id} className="card-cdi" style={{ padding: '1.25rem', display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: '1rem', alignItems: 'center' }}>
-                  {/* Date block */}
-                  <div style={{ textAlign: 'center', padding: '0.5rem 0.75rem', background: 'rgba(13,110,253,0.08)', borderRadius: 10, border: `1px solid ${e.color}33`, minWidth: 56 }}>
-                    <div style={{ fontFamily: 'Orbitron, sans-serif', fontWeight: 700, fontSize: '1.3rem', color: e.color, lineHeight: 1 }}>{e.date.split(' ')[0]}</div>
-                    <div style={{ fontFamily: 'Rajdhani, sans-serif', fontSize: '0.68rem', color: 'rgba(255,255,255,0.45)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{e.date.split(' ')[1]}</div>
-                  </div>
-                  <div>
-                    <span className="badge badge-blue" style={{ marginBottom: '0.4rem' }}>{e.type}</span>
-                    <h4 style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 700, fontSize: '1rem', margin: '0 0 0.2rem', color: '#fff' }}>{e.title}</h4>
-                    <div style={{ fontFamily: 'Poppins, sans-serif', fontSize: '0.75rem', color: 'rgba(255,255,255,0.4)' }}>{e.time} · {e.location}</div>
-                    <div style={{ marginTop: '0.5rem', height: 4, borderRadius: 2, background: 'rgba(255,255,255,0.06)', overflow: 'hidden' }}>
-                      <div style={{ height: '100%', width: `${(e.registered / e.spots) * 100}%`, background: `linear-gradient(90deg, ${e.color}, #6e40f2)`, borderRadius: 2 }} />
-                    </div>
-                    <div style={{ fontFamily: 'Rajdhani, sans-serif', fontSize: '0.7rem', color: 'rgba(255,255,255,0.35)', marginTop: '0.2rem' }}>{e.registered}/{e.spots} inscriptos</div>
-                  </div>
-                  <button className="btn-primary" style={{ fontSize: '0.75rem', padding: '0.45rem 0.85rem', whiteSpace: 'nowrap' }}>Inscribirse</button>
+            {proximos.length > 0 && (
+              <div style={{ marginBottom: '2rem' }}>
+                <h3 style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 700, fontSize: '1.05rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.5)', marginBottom: '1.25rem' }}>Próximos Eventos</h3>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                  {proximos.map(e => <EventoCard key={e.id} e={e} />)}
                 </div>
-              ))}
-            </div>
+              </div>
+            )}
+
+            {pasados.length > 0 && (
+              <div>
+                <h3 style={{ fontFamily: 'Rajdhani, sans-serif', fontWeight: 700, fontSize: '1.05rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.5)', marginBottom: '1.25rem' }}>Eventos Anteriores</h3>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                  {pasados.map(e => <EventoCard key={e.id} e={e} />)}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Gallery */}
