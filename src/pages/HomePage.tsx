@@ -1,6 +1,20 @@
-import PageLayout from '../PageLayout'
-import { Hero, JoinCTA } from '../SiteSections'
+import PageLayout from "../PageLayout"
 
+import { Hero, JoinCTA } from "../SiteSections"
+
+/**
+ * Descripcion:
+ * Muestra la pagina principal del club.
+ *
+ * Retorno:
+ * Devuelve la pagina de inicio.
+ */
 export default function HomePage() {
-  return <PageLayout><Hero /><div className="divider-gradient" /><JoinCTA /></PageLayout>
+  return (
+    <PageLayout>
+      <Hero />
+      <div className="divider-gradient" />
+      <JoinCTA />
+    </PageLayout>
+  )
 }

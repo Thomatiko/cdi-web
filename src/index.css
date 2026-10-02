@@ -44,23 +44,17 @@ body {
   overflow-x: hidden;
 }
 
+:focus-visible {
+  outline: 3px solid #5ca0ff;
+  outline-offset: 3px;
+}
+
 ::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: #0b0f1a; }
 ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #0d6efd, #6e40f2); border-radius: 3px; }
 
-.font-orbitron { font-family: 'Orbitron', sans-serif; }
-.font-rajdhani { font-family: 'Rajdhani', sans-serif; }
-.font-poppins { font-family: 'Poppins', sans-serif; }
-
 .gradient-text {
   background: linear-gradient(90deg, #0d6efd, #6e40f2);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.gradient-text-rev {
-  background: linear-gradient(90deg, #6e40f2, #0d6efd);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -148,13 +142,6 @@ body {
   border-radius: 1px;
 }
 
-.circuit-bg {
-  background-image:
-    radial-gradient(circle at 20% 50%, rgba(13, 110, 253, 0.06) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(110, 64, 242, 0.06) 0%, transparent 40%),
-    radial-gradient(circle at 50% 80%, rgba(8, 140, 233, 0.04) 0%, transparent 40%);
-}
-
 .badge {
   font-family: 'Rajdhani', sans-serif;
   font-weight: 600;
@@ -201,20 +188,17 @@ body {
   background: linear-gradient(90deg, transparent, rgba(13, 110, 253, 0.3), rgba(110, 64, 242, 0.3), transparent);
 }
 
-.glow-blue { box-shadow: 0 0 20px rgba(13, 110, 253, 0.25); }
-.glow-violet { box-shadow: 0 0 20px rgba(110, 64, 242, 0.25); }
-
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 15px rgba(13, 110, 253, 0.3); }
-  50% { box-shadow: 0 0 30px rgba(13, 110, 253, 0.6); }
-}
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
 }
-@keyframes circuit-dash {
-  to { stroke-dashoffset: -40; }
-}
-
 .animate-float { animation: float 4s ease-in-out infinite; }
-.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
