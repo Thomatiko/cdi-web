@@ -1,6 +1,6 @@
 import PageLayout from "../PageLayout"
 
-import { Hero, JoinCTA } from "../SiteSections"
+import { Colaboradores, Hero, JoinCTA } from "../SiteSections"
 
 /**
  * Descripcion:
@@ -15,6 +15,8 @@ export default function HomePage() {
       <Hero />
       <div className="divider-gradient" />
       <JoinCTA />
+      <div className="divider-gradient" />
+      <Colaboradores />
     </PageLayout>
   )
 }

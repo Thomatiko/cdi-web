@@ -22,7 +22,7 @@ export function Navbar() {
 
     { label: "Eventos", href: "/eventos" },
 
-    { label: "Guías", href: "/guias" },
+    { label: "Cursos", href: "/guias" },
 
     { label: "Beneficios", href: "/beneficios" },
 
@@ -1304,7 +1304,7 @@ const gallery = [
 function EventoCard({
   e,
 }: {
-  e: typeof eventos[number] & { spots?: number registered?: number }
+  e: typeof eventos[number] & { spots?: number; registered?: number }
 }) {
   const isPast = new Date(e.endDate) < new Date()
 
@@ -1656,314 +1656,66 @@ export function Eventos() {
 
 const guias = [
   {
-    icon: "🐙",
+    icon: "▶️",
 
-    title: "Curso de GitHub",
-
-    description:
-      "Aprendé a gestionar cambios, colaborar con equipos y mantener el historial de tus proyectos de software.",
+    title: "MoureDev by Brais Moure",
 
     color: "#0d6efd",
 
-    steps: [
-      "Control de versiones",
-      "Repositorios",
-      "Commits y ramas",
-      "Colaboración en equipo",
-      "Historial de proyectos",
-    ],
-
-    resources: 1,
-
-    level: "Principiante → Intermedio",
-
-    url: "https://edutin.com/curso-de-github",
+    url: "https://www.youtube.com/@mouredev/playlists",
   },
 
   {
     icon: "🌐",
 
-    title: "Curso de introducción a la web",
-
-    description:
-      "Conocé los fundamentos de Internet, redes, ciberseguridad y programación web con HTML, CSS, Python y JavaScript.",
+    title: "Edutin Academy",
 
     color: "#088ce9",
 
-    steps: [
-      "Internet y protocolos",
-      "Direccionamiento IP y DNS",
-      "Ciberseguridad básica",
-      "HTML y CSS",
-      "Python y JavaScript",
-      "SQL y MVC",
-    ],
-
-    resources: 1,
-
-    level: "Principiante",
-
-    url: "https://edutin.com/curso-de-introduccion-a-la-web-4222",
+    url: "https://edutin.com/",
   },
+{
+  icon: "🌐",
+  title: "Curso AWS",
+  color: "#088ce9",
+  url: "https://www.youtube.com/playlist?list=ID_COMPLETO_AQUI",
+},
+]
 
+/** Pagina de cursos de paga. */
+const paidCourses: typeof guias = [
   {
-    icon: "🗄️",
-
-    title: "Curso de Oracle",
-
-    description:
-      "Aprendé a gestionar bases de datos Oracle, crear y consultar información, trabajar con múltiples tablas y optimizar el rendimiento de sistemas empresariales.",
-
-    color: "#2563eb",
-
-    steps: [
-      "Fundamentos y arquitectura de Oracle",
-
-      "Creación y gestión de tablas",
-
-      "Consultas y manipulación de datos",
-
-      "Joins y subconsultas",
-
-      "Funciones avanzadas",
-
-      "Administración y optimización",
-    ],
-
-    resources: 1,
-
-    level: "Principiante → Intermedio",
-
-    url: "https://edutin.com/curso-de-oracle",
+    ...guias[0],
+    icon: "🎓",
+    title: "Udemy",
+    url: "https://www.udemy.com/",
   },
-
-  {
-    icon: "📱",
-
-    title: "Curso de React Native",
-
-    description:
-      "Aprendé a desarrollar aplicaciones móviles multiplataforma con React Native, creando componentes, gestionando entradas de usuario y construyendo navegaciones modernas.",
-
-    color: "#3b82f6",
-
-    steps: [
-      "Fundamentos de React Native",
-
-      "Componentes y listas",
-
-      "Entrada y gestión de usuarios",
-
-      "Componentes avanzados y depuración",
-
-      "React Navigation",
-
-      "Desarrollo de apps multiplataforma",
-    ],
-
-    resources: 1,
-
-    level: "Principiante → Intermedio",
-
-    url: "https://edutin.com/curso-de-react-native",
-  },
-
-  {
-    icon: "🤖",
-
-    title: "Curso de IA para tecnología",
-
-    description:
-      "Aprendé a utilizar inteligencia artificial para automatizar tareas, analizar código, diagnosticar errores, documentar procesos y mejorar flujos de trabajo técnicos.",
-
-    color: "#6366f1",
-
-    steps: [
-      "Fundamentos de IA generativa",
-
-      "Flujos de prompts",
-
-      "Prompts para código y datos",
-
-      "Automatización de tareas",
-
-      "Documentación y revisión",
-
-      "Análisis y diagnóstico técnico",
-    ],
-
-    resources: 1,
-
-    level: "Principiante → Intermedio",
-
-    url: "https://edutin.com/curso-de-ia-para-tecnologia",
-  },
-
-  {
-    icon: "📊",
-
-    title: "Curso de ciencia de datos con Python",
-
-    description:
-      "Aprendé a analizar, visualizar e interpretar datos con Python, aplicando modelos estadísticos y técnicas de aprendizaje automático para obtener información útil y tomar mejores decisiones.",
-
-    color: "#0ea5e9",
-
-    steps: [
-      "Fundamentos de ciencia de datos",
-
-      "Análisis y visualización de datos",
-
-      "Modelos y técnicas estadísticas",
-
-      "Validación y evaluación de modelos",
-
-      "Clasificación y regresión",
-
-      "Inferencia y optimización de modelos",
-    ],
-
-    resources: 1,
-
-    level: "Intermedio",
-
-    url: "https://edutin.com/curso-de-ciencia-de-datos",
-  },
-
-  {
-    icon: "🎮",
-
-    title: "Curso de videojuegos",
-
-    description:
-      "Aprendé a desarrollar videojuegos con Lua y LÖVE2D mediante proyectos prácticos como Pong, Flappy Bird y Breakout.",
-
-    color: "#2563eb",
-
-    steps: [
-      "Fundamentos de Lua y LÖVE2D",
-
-      "Desarrollo de Pong",
-
-      "Desarrollo de Flappy Bird",
-
-      "Desarrollo de Breakout",
-
-      "Programación y mecánicas de juego",
-
-      "Proyecto práctico de videojuegos",
-    ],
-
-    resources: 1,
-
-    level: "Principiante → Intermedio",
-
-    url: "https://edutin.com/curso-de-videojuegos",
-  },
-
-  {
-    icon: "💼",
-
-    title: "Curso de lenguajes de programación para empresarios",
-
-    description:
-      "Aprendé los fundamentos de la programación y conocé cómo aplicar lenguajes como Scratch, C y Python para comprender y resolver problemas del ámbito empresarial.",
-
-    color: "#1d4ed8",
-
-    steps: [
-      "Fundamentos de programación",
-
-      "Variables y operadores",
-
-      "Estructuras de control",
-
-      "Funciones y resolución de problemas",
-
-      "Introducción a Scratch, C y Python",
-
-      "Aplicaciones en el ámbito empresarial",
-    ],
-
-    resources: 1,
-
-    level: "Principiante",
-
-    url: "https://edutin.com/curso-de-lenguajes-de-programacion-para-empresarios",
-  },
-
-  {
-    icon: "🐘",
-
-    title: "Curso de PHP",
-
-    description:
-      "Aprendé a programar con PHP utilizando variables, estructuras de control, manejo de formularios, estructuras de datos y programación orientada a objetos.",
-
-    color: "#0284c7",
-
-    steps: [
-      "Fundamentos y sintaxis de PHP",
-
-      "Variables y operadores",
-
-      "Condicionales y ciclos",
-
-      "Estructuras de datos",
-
-      "Formularios y bases de datos",
-
-      "Programación orientada a objetos",
-    ],
-
-    resources: 1,
-
-    level: "Principiante → Intermedio",
-
-    url: "https://edutin.com/curso-de-php",
-  },
-
-  {
-    icon: "🧠",
-
-    title: "Curso de IA para desarrollo de software",
-
-    description:
-      "Aprendé a integrar inteligencia artificial en el desarrollo de software para automatizar tareas, analizar requerimientos, mejorar código y generar pruebas de forma eficiente.",
-
-    color: "#4f46e5",
-
-    steps: [
-      "IA aplicada al desarrollo de software",
-
-      "Prompts para requerimientos y documentación",
-
-      "Análisis y revisión de código",
-
-      "Refactorización y optimización",
-
-      "Generación de pruebas automatizadas",
-
-      "Automatización del ciclo de desarrollo",
-    ],
-
-    resources: 1,
-
-    level: "Intermedio",
-
-    url: "https://edutin.com/curso-de-ia-para-desarrollo-de-software",
+    {
+    ...guias[1],
+    icon: "🎓",
+    title: "CEPEU",
+    url: "https://cepeu.edu.py/nuestros-cursos",
   },
 ]
 
+const courseTypes = ["Gratuito", "De paga"] as const
+
+const coursesByType = {
+  Gratuito: guias,
+  "De paga": paidCourses,
+}
+
 /**
  * Descripcion:
- * Muestra las guias y abre sus pasos al seleccionarlas.
+ * Muestra los cursos separados por tipo.
  *
  * Retorno:
- * Devuelve la seccion de guias.
+ * Devuelve la seccion de cursos.
  */
 export function Guias() {
-  const [expanded, setExpanded] = useState<number | null>(null)
+  const [selectedCourseType, setSelectedCourseType] =
+    useState<(typeof courseTypes)[number]>("Gratuito")
+  const courses = coursesByType[selectedCourseType]
 
   return (
     <section
@@ -1971,7 +1723,7 @@ export function Guias() {
       style={{ padding: "6rem 1.5rem", background: "#0b0f1a" }}
     >
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
-        <div className="section-label">Rutas de Aprendizaje</div>
+        <div className="section-label">Cursos</div>
         <h2
           style={{
             fontFamily: "Orbitron, sans-serif",
@@ -1980,7 +1732,7 @@ export function Guias() {
             marginBottom: "0.5rem",
           }}
         >
-          Guías de <span className="gradient-text">Aprendizaje</span>
+          Cursos para <span className="gradient-text">Aprender</span>
         </h2>
         <p
           style={{
@@ -1990,9 +1742,22 @@ export function Guias() {
             fontSize: "0.9rem",
           }}
         >
-          Recorridos de aprendizaje diseñados por la comunidad CDI para
-          aprender, practicar y avanzar en tecnología paso a paso.
+          Elegi entre cursos gratuitos y cursos de paga para seguir aprendiendo.
         </p>
+
+        <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginBottom: "2rem" }}>
+          {courseTypes.map((courseType) => (
+            <button
+              key={courseType}
+              type="button"
+              className={selectedCourseType === courseType ? "btn-primary" : "btn-outline"}
+              onClick={() => setSelectedCourseType(courseType)}
+              style={{ fontSize: "0.8rem", padding: "0.5rem 1rem" }}
+            >
+              {courseType}
+            </button>
+          ))}
+        </div>
 
         <div
           style={{
@@ -2001,24 +1766,8 @@ export function Guias() {
             gap: "1.25rem",
           }}
         >
-          {guias.map((guide, index) => (
-            <div
-              key={guide.title}
-              className="card-cdi"
-              role="button"
-              tabIndex={0}
-              aria-expanded={expanded === index}
-              style={{ padding: "1.75rem", cursor: "pointer" }}
-              onClick={() =>
-                setExpanded((current) => (current === index ? null : index))
-              }
-              onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault()
-                  setExpanded((current) => (current === index ? null : index))
-                }
-              }}
-            >
+          {courses.map((guide) => (
+            <div key={guide.title} className="card-cdi" style={{ padding: "1.75rem" }}>
               <div
                 style={{
                   display: "flex",
@@ -2054,135 +1803,25 @@ export function Guias() {
                   >
                     {guide.title}
                   </h3>
-                  <span
-                    className="badge badge-blue"
-                    style={{ marginTop: "0.2rem" }}
-                  >
-                    {guide.resources} curso
-                  </span>
                 </div>
               </div>
-              <p
-                style={{
-                  fontFamily: "Poppins, sans-serif",
-                  fontSize: "0.83rem",
-                  color: "rgba(255,255,255,0.55)",
-                  lineHeight: 1.65,
-                  margin: "0 0 1rem",
-                }}
+              <a
+                href={guide.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+                style={{ fontSize: "0.82rem" }}
               >
-                {guide.description}
-              </p>
-              <div
-                style={{
-                  fontFamily: "Rajdhani, sans-serif",
-                  fontSize: "0.75rem",
-                  color: "rgba(255,255,255,0.35)",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.08em",
-                  marginBottom: "0.75rem",
-                }}
-              >
-                {guide.level}
-              </div>
-
-              {expanded === index && (
-                <div
-                  style={{
-                    marginTop: "1rem",
-                    borderTop: "1px solid rgba(13,110,253,0.12)",
-                    paddingTop: "1rem",
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "0.5rem",
-                    }}
-                  >
-                    {guide.steps.map((step, stepIndex) => (
-                      <div
-                        key={step}
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "0.75rem",
-                        }}
-                      >
-                        <div
-                          style={{
-                            width: 22,
-                            height: 22,
-                            borderRadius: "50%",
-                            background: `${guide.color}18`,
-                            border: `1px solid ${guide.color}44`,
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center",
-                            flexShrink: 0,
-                          }}
-                        >
-                          <span
-                            style={{
-                              fontFamily: "Orbitron, sans-serif",
-                              fontSize: "0.6rem",
-                              color: guide.color,
-                            }}
-                          >
-                            {stepIndex + 1}
-                          </span>
-                        </div>
-                        <span
-                          style={{
-                            fontFamily: "Poppins, sans-serif",
-                            fontSize: "0.82rem",
-                            color: "rgba(255,255,255,0.7)",
-                          }}
-                        >
-                          {step}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                  <a
-                    href={guide.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary"
-                    onClick={(event) => event.stopPropagation()}
-                    style={{
-                      width: "100%",
-                      justifyContent: "center",
-                      marginTop: "1.25rem",
-                      fontSize: "0.82rem",
-                    }}
-                  >
-                    Ir al curso →
-                  </a>
-                </div>
-              )}
-
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "flex-end",
-                  marginTop: expanded === index ? 0 : "0.5rem",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: "Rajdhani, sans-serif",
-                    fontSize: "0.8rem",
-                    color: guide.color,
-                  }}
-                >
-                  {expanded === index ? "▲ Colapsar" : "▼ Ver roadmap"}
-                </span>
-              </div>
+                Acceder
+              </a>
             </div>
           ))}
         </div>
+        {courses.length === 0 && (
+          <div style={{ textAlign: "center", padding: "3rem", color: "rgba(255,255,255,0.3)", fontFamily: "Poppins, sans-serif" }}>
+            Todavia no hay cursos {selectedCourseType.toLowerCase()} cargados.
+          </div>
+        )}
       </div>
     </section>
   )
@@ -2479,6 +2118,9 @@ const institutionalBenefits = [
   },
 ]
 
+/** Beneficios para miembros del club que se agregaran despues. */
+const clubBenefits: typeof institutionalBenefits = []
+
 const benefitCategoryStyles: Record<string, {
   color: string
   background: string
@@ -2539,24 +2181,30 @@ const benefitCategoryStyles: Record<string, {
   },
 }
 
+const benefitGroups = {
+  "Correo estudiantil": institutionalBenefits,
+  "Miembro del club": clubBenefits,
+}
+
 /**
  * Descripcion:
- * Muestra los beneficios y permite filtrarlos por categoria.
+ * Muestra los beneficios por grupo y permite filtrarlos por categoria.
  *
  * Retorno:
  * Devuelve la seccion de beneficios.
  */
 export function Beneficios() {
   const [catFilter, setCatFilter] = useState("Todos")
+  const [selectedBenefitGroup, setSelectedBenefitGroup] =
+    useState<keyof typeof benefitGroups>("Correo estudiantil")
+  const benefits = benefitGroups[selectedBenefitGroup]
 
   const cats = [
     "Todos",
-    ...Array.from(
-      new Set(institutionalBenefits.map((benefit) => benefit.category)),
-    ),
+    ...Array.from(new Set(benefits.map((benefit) => benefit.category))),
   ]
 
-  const filtered = institutionalBenefits.filter(
+  const filtered = benefits.filter(
     (benefit) => catFilter === "Todos" || benefit.category === catFilter,
   )
 
@@ -2566,7 +2214,7 @@ export function Beneficios() {
       style={{ padding: "6rem 1.5rem", background: "#0a1220" }}
     >
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
-        <div className="section-label">Correo institucional</div>
+        <div className="section-label">Beneficios</div>
         <h2
           style={{
             fontFamily: "Orbitron, sans-serif",
@@ -2575,8 +2223,8 @@ export function Beneficios() {
             marginBottom: "0.5rem",
           }}
         >
-          Beneficios del{" "}
-          <span className="gradient-text">correo institucional</span>
+          Beneficios por{" "}
+          <span className="gradient-text">{selectedBenefitGroup}</span>
         </h2>
         <p
           style={{
@@ -2586,9 +2234,38 @@ export function Beneficios() {
             fontSize: "0.9rem",
           }}
         >
-          Explorá herramientas, plataformas y descuentos que podés consultar con
-          tu correo institucional.
+          Explora los beneficios disponibles segun tu correo o membresia.
         </p>
+
+        <div
+          style={{
+            display: "flex",
+            gap: "0.75rem",
+            flexWrap: "wrap",
+            marginBottom: "1.25rem",
+          }}
+        >
+          {Object.keys(benefitGroups).map((benefitGroup) => (
+            <button
+              key={benefitGroup}
+              type="button"
+              className={
+                selectedBenefitGroup === benefitGroup
+                  ? "btn-primary"
+                  : "btn-outline"
+              }
+              onClick={() => {
+                setSelectedBenefitGroup(
+                  benefitGroup as keyof typeof benefitGroups,
+                )
+                setCatFilter("Todos")
+              }}
+              style={{ fontSize: "0.8rem", padding: "0.5rem 1rem" }}
+            >
+              {benefitGroup}
+            </button>
+          ))}
+        </div>
 
         <div
           style={{
@@ -2713,6 +2390,18 @@ export function Beneficios() {
             </div>
           ))}
         </div>
+        {filtered.length === 0 && (
+          <div
+            style={{
+              textAlign: "center",
+              padding: "3rem",
+              color: "rgba(255,255,255,0.3)",
+              fontFamily: "Poppins, sans-serif",
+            }}
+          >
+            Todavia no hay beneficios de miembro del club cargados.
+          </div>
+        )}
       </div>
     </section>
   )
@@ -3075,6 +2764,75 @@ export function JoinCTA() {
   )
 }
 
+/** Empresas colaboradoras para agregar con su nombre y logo. */
+const collaborators: { name: string; logo: string }[] = []
+
+/**
+ * Descripcion:
+ * Deja lista la seccion para mostrar empresas que colaboran con el club.
+ *
+ * Retorno:
+ * Devuelve la seccion de colaboradores.
+ */
+export function Colaboradores() {
+  return (
+    <section
+      id="colaboradores"
+      style={{ padding: "6rem 1.5rem", background: "#0b0f1a" }}
+    >
+      <div style={{ maxWidth: 1280, margin: "0 auto", textAlign: "center" }}>
+        <div className="section-label" style={{ justifyContent: "center" }}>
+          Comunidad CDI
+        </div>
+        <h2
+          style={{
+            fontFamily: "Orbitron, sans-serif",
+            fontWeight: 700,
+            fontSize: "clamp(1.6rem, 3vw, 2.2rem)",
+            marginBottom: "0.75rem",
+          }}
+        >
+          Empresas <span className="gradient-text">colaboradoras</span>
+        </h2>
+        {collaborators.length === 0 ? (
+          <p
+            style={{
+              color: "rgba(255,255,255,0.5)",
+              fontFamily: "Poppins, sans-serif",
+              fontSize: "0.9rem",
+              margin: 0,
+            }}
+          >
+            Proximamente podras conocer a las empresas que apoyan al club.
+          </p>
+        ) : (
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))",
+              gap: "1.25rem",
+              marginTop: "2rem",
+            }}
+          >
+            {collaborators.map((collaborator) => (
+              <div key={collaborator.name} className="card-cdi" style={{ padding: "1.5rem" }}>
+                <img
+                  src={collaborator.logo}
+                  alt={`Logo de ${collaborator.name}`}
+                  style={{ width: "100%", height: 72, objectFit: "contain", marginBottom: "1rem" }}
+                />
+                <span style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700 }}>
+                  {collaborator.name}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
 /**
  * Descripcion:
  * Muestra los enlaces y datos finales de la web.
@@ -3087,7 +2845,7 @@ export function Footer() {
     Recursos: [
       { label: "Apuntes", href: "/apuntes" },
 
-      { label: "Guías de Aprendizaje", href: "/guias" },
+      { label: "Cursos", href: "/guias" },
 
       { label: "Beneficios & Licencias", href: "/beneficios" },
 

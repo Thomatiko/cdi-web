@@ -4,10 +4,10 @@ import { Guias } from "../SiteSections"
 
 /**
  * Descripcion:
- * Muestra la pagina de guias dentro de la estructura comun.
+ * Muestra la pagina de cursos dentro de la estructura comun.
  *
  * Retorno:
- * Devuelve la pagina de guias.
+ * Devuelve la pagina de cursos.
  */
 export default function GuiasPage() {
   return (
